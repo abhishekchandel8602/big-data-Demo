@@ -1,0 +1,199 @@
+Authenticating with public key "Imported-Openssh-Key"
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v25.1 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to hadoop@ec2-34-230-65-20.compute-1.amazonaws.com          │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✗  (disabled or not supported by server)      │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+Last login: Wed Jul 23 09:45:22 2025
+
+       __|  __|_  )
+       _|  (     /   Amazon Linux 2 AMI
+      ___|\___|___|
+
+https://aws.amazon.com/amazon-linux-2/
+
+EEEEEEEEEEEEEEEEEEEE MMMMMMMM           MMMMMMMM RRRRRRRRRRRRRRR
+E::::::::::::::::::E M:::::::M         M:::::::M R::::::::::::::R
+EE:::::EEEEEEEEE:::E M::::::::M       M::::::::M R:::::RRRRRR:::::R
+  E::::E       EEEEE M:::::::::M     M:::::::::M RR::::R      R::::R
+  E::::E             M::::::M:::M   M:::M::::::M   R:::R      R::::R
+  E:::::EEEEEEEEEE   M:::::M M:::M M:::M M:::::M   R:::RRRRRR:::::R
+  E::::::::::::::E   M:::::M  M:::M:::M  M:::::M   R:::::::::::RR
+  E:::::EEEEEEEEEE   M:::::M   M:::::M   M:::::M   R:::RRRRRR::::R
+  E::::E             M:::::M    M:::M    M:::::M   R:::R      R::::R
+  E::::E       EEEEE M:::::M     MMM     M:::::M   R:::R      R::::R
+EE:::::EEEEEEEE::::E M:::::M             M:::::M   R:::R      R::::R
+E::::::::::::::::::E M:::::M             M:::::M RR::::R      R::::R
+EEEEEEEEEEEEEEEEEEEE MMMMMMM             MMMMMMM RRRRRRR      RRRRRR
+
+[hadoop@ip-172-31-34-238 ~]$ sudo python3 -m pip install --upgrade pip
+
+
+Requirement already satisfied: pip in /usr/local/lib/python3.7/site-packages (24.0)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+
+[hadoop@ip-172-31-34-238 ~]$ sudo python3 -m pip install Kaggle
+
+Requirement already satisfied: kaggle in /usr/local/lib/python3.7/site-packages (1.7.4.5)
+Requirement already satisfied: bleach in /usr/local/lib/python3.7/site-packages (from kaggle) (6.0.0)
+Requirement already satisfied: certifi>=14.05.14 in /usr/local/lib/python3.7/site-packages (from kaggle) (2025.7.14)
+Requirement already satisfied: charset-normalizer in /usr/local/lib64/python3.7/site-packages (from kaggle) (3.4.2)
+Requirement already satisfied: idna in /usr/local/lib/python3.7/site-packages (from kaggle) (3.10)
+Requirement already satisfied: protobuf in /usr/local/lib64/python3.7/site-packages (from kaggle) (4.24.4)
+Requirement already satisfied: python-dateutil>=2.5.3 in /usr/local/lib/python3.7/site-packages (from kaggle) (2.9.0.post0)
+Requirement already satisfied: python-slugify in /usr/local/lib/python3.7/site-packages (from kaggle) (8.0.4)
+Requirement already satisfied: requests in /usr/local/lib/python3.7/site-packages (from kaggle) (2.31.0)
+Requirement already satisfied: setuptools>=21.0.0 in /usr/lib/python3.7/site-packages (from kaggle) (49.1.3)
+Requirement already satisfied: six>=1.10 in /usr/local/lib/python3.7/site-packages (from kaggle) (1.13.0)
+Requirement already satisfied: text-unidecode in /usr/local/lib/python3.7/site-packages (from kaggle) (1.3)
+Requirement already satisfied: tqdm in /usr/local/lib/python3.7/site-packages (from kaggle) (4.67.1)
+Requirement already satisfied: urllib3>=1.15.1 in /usr/local/lib/python3.7/site-packages (from kaggle) (2.0.7)
+Requirement already satisfied: webencodings in /usr/local/lib/python3.7/site-packages (from kaggle) (0.5.1)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+
+
+[hadoop@ip-172-31-34-238 ~]$ nano ~/.kaggle/kaggle.json (NOT RUN)
+
+[hadoop@ip-172-31-34-238 ~]$ mkdir -p ~/.kaggle
+[hadoop@ip-172-31-34-238 ~]$ nano ~/.kaggle/kaggle.json
+[hadoop@ip-172-31-34-238 ~]$ chmod 600 ~/.kaggle/kaggle.json
+[hadoop@ip-172-31-34-238 ~]$ kaggle datasets download -d mukeshdevrath007/indian-5000-cities-weather-data
+
+
+
+Traceback (most recent call last):
+  File "/usr/local/bin/kaggle", line 5, in <module>
+    from kaggle.cli import main
+  File "/usr/local/lib/python3.7/site-packages/kaggle/__init__.py", line 3, in <module>
+    from kaggle.api.kaggle_api_extended import KaggleApi
+  File "/usr/local/lib/python3.7/site-packages/kaggle/api/kaggle_api_extended.py", line 33, in <module>
+    import requests
+  File "/usr/local/lib/python3.7/site-packages/requests/__init__.py", line 43, in <module>
+    import urllib3
+  File "/usr/local/lib/python3.7/site-packages/urllib3/__init__.py", line 42, in <module>
+    "urllib3 v2.0 only supports OpenSSL 1.1.1+, currently "
+ImportError: urllib3 v2.0 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'OpenSSL 1.0.2k-fips  26 Jan 2017'. See: https://github.com/urllib3/urllib3/issues/2168
+[hadoop@ip-172-31-34-238 ~]$ pip install kaggle==1.5.12 urllib3==1.26.15
+-bash: /usr/bin/pip3: No such file or directory
+[hadoop@ip-172-31-34-238 ~]$ pip install "urllib3<2.0"
+-bash: /usr/bin/pip3: No such file or directory
+
+
+[hadoop@ip-172-31-34-238 ~]$ sudo python3 -m ensurepip --upgrade
+Looking in links: /tmp/tmpxrpstu2_
+Requirement already satisfied: setuptools in /usr/lib/python3.7/site-packages (49.1.3)
+Requirement already satisfied: pip in /usr/local/lib/python3.7/site-packages (24.0)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[hadoop@ip-172-31-34-238 ~]$ sudo ln -s /usr/local/bin/pip3 /usr/bin/pip3
+
+
+[hadoop@ip-172-31-34-238 ~]$ pip3 --version
+pip 24.0 from /usr/local/lib/python3.7/site-packages/pip (python 3.7)
+
+[hadoop@ip-172-31-34-238 ~]$ pip install kaggle==1.5.12 urllib3==1.26.15
+Defaulting to user installation because normal site-packages is not writeable
+Collecting kaggle==1.5.12
+  Downloading kaggle-1.5.12.tar.gz (58 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.0/59.0 kB 1.8 MB/s eta 0:00:00
+  Installing build dependencies ... done
+  Getting requirements to build wheel ... done
+  Installing backend dependencies ... done
+  Preparing metadata (pyproject.toml) ... done
+Collecting urllib3==1.26.15
+  Downloading urllib3-1.26.15-py2.py3-none-any.whl.metadata (48 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.1/48.1 kB 6.2 MB/s eta 0:00:00
+Requirement already satisfied: six>=1.10 in /usr/local/lib/python3.7/site-packages (from kaggle==1.5.12) (1.13.0)
+Requirement already satisfied: certifi in /usr/local/lib/python3.7/site-packages (from kaggle==1.5.12) (2025.7.14)
+Requirement already satisfied: python-dateutil in /usr/local/lib/python3.7/site-packages (from kaggle==1.5.12) (2.9.0.post0)
+Requirement already satisfied: requests in /usr/local/lib/python3.7/site-packages (from kaggle==1.5.12) (2.31.0)
+Requirement already satisfied: tqdm in /usr/local/lib/python3.7/site-packages (from kaggle==1.5.12) (4.67.1)
+Requirement already satisfied: python-slugify in /usr/local/lib/python3.7/site-packages (from kaggle==1.5.12) (8.0.4)
+Requirement already satisfied: text-unidecode>=1.3 in /usr/local/lib/python3.7/site-packages (from python-slugify->kaggle==1.5.12) (1.3)
+Requirement already satisfied: charset-normalizer<4,>=2 in /usr/local/lib64/python3.7/site-packages (from requests->kaggle==1.5.12) (3.4.2)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.7/site-packages (from requests->kaggle==1.5.12) (3.10)
+Downloading urllib3-1.26.15-py2.py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.9/140.9 kB 18.7 MB/s eta 0:00:00
+Building wheels for collected packages: kaggle
+  Building wheel for kaggle (pyproject.toml) ... done
+  Created wheel for kaggle: filename=kaggle-1.5.12-py3-none-any.whl size=73027 sha256=3aa30b49f8be27fef966db47d97fd938d12f79b5d4dad453b1cb13d8d4c1ab0c
+  Stored in directory: /home/hadoop/.cache/pip/wheels/62/d6/58/5853130f941e75b2177d281eb7e44b4a98ed46dd155f556dc5
+Successfully built kaggle
+Installing collected packages: urllib3, kaggle
+  WARNING: The script kaggle is installed in '/home/hadoop/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed kaggle-1.5.12 urllib3-1.26.15
+
+
+
+[hadoop@ip-172-31-34-238 ~]$ kaggle datasets download -d mukeshdevrath007/indian-5000-cities-weather-data
+Downloading indian-5000-cities-weather-data.zip to /home/hadoop
+  9%|████████████▌                                                                                                                                | 2.43G/27.3G [00:51<08:43, 51.0MB/s]
+Traceback (most recent call last):
+  File "/usr/local/bin/kaggle", line 8, in <module>
+    sys.exit(main())
+  File "/home/hadoop/.local/lib/python3.7/site-packages/kaggle/cli.py", line 67, in main
+    out = args.func(**command_args)
+  File "/home/hadoop/.local/lib/python3.7/site-packages/kaggle/api/kaggle_api_extended.py", line 1287, in dataset_download_cli
+    quiet=quiet)
+  File "/home/hadoop/.local/lib/python3.7/site-packages/kaggle/api/kaggle_api_extended.py", line 1236, in dataset_download_files
+    self.download_file(response, outfile, quiet)
+  File "/home/hadoop/.local/lib/python3.7/site-packages/kaggle/api/kaggle_api_extended.py", line 1599, in download_file
+    out.write(data)
+OSError: [Errno 28] No space left on device
+
+[hadoop@ip-172-31-34-238 ~]$ kaggle datasets download -d mukeshdevrath007/indian-5000-cities-weather-data
+indian-5000-cities-weather-data.zip: Skipping, found more recently modified local copy (use --force to force download)
+
+
+
+[hadoop@ip-172-31-34-238 ~]$ mkdir /mnt/kaggle_data
+[hadoop@ip-172-31-34-238 ~]$ kaggle datasets download -d mukeshdevrath007/indian-5000-cities-weather-data -p /mnt/kaggle_data --force
+
+
+
+
+Downloading indian-5000-cities-weather-data.zip to /mnt/kaggle_data
+ 79%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████▋                              | 21.4G/27.3G [07:10<01:57, 53.5MB/s]
+Traceback (most recent call last):
+  File "/usr/local/bin/kaggle", line 8, in <module>
+    sys.exit(main())
+  File "/home/hadoop/.local/lib/python3.7/site-packages/kaggle/cli.py", line 67, in main
+    out = args.func(**command_args)
+  File "/home/hadoop/.local/lib/python3.7/site-packages/kaggle/api/kaggle_api_extended.py", line 1287, in dataset_download_cli
+    quiet=quiet)
+  File "/home/hadoop/.local/lib/python3.7/site-packages/kaggle/api/kaggle_api_extended.py", line 1236, in dataset_download_files
+    self.download_file(response, outfile, quiet)
+  File "/home/hadoop/.local/lib/python3.7/site-packages/kaggle/api/kaggle_api_extended.py", line 1599, in download_file
+    out.write(data)
+OSError: [Errno 28] No space left on device
+[hadoop@ip-172-31-34-238 ~]$ ^C
+[hadoop@ip-172-31-34-238 ~]$ rm -rf /mnt/kaggle_data/*
+[hadoop@ip-172-31-34-238 ~]$ rm -rf ~/kaggle_data/*
+[hadoop@ip-172-31-34-238 ~]$ kaggle datasets download -d mukeshdevrath007/indian-5000-cities-weather-data -p /mnt/kaggle_data --force
+Downloading indian-5000-cities-weather-data.zip to /mnt/kaggle_data
+ 78%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████▋                              | 21.4G/27.3G [07:10<01:58, 53.5MB/s]
+Traceback (most recent call last):
+  File "/usr/local/bin/kaggle", line 8, in <module>
+    sys.exit(main())
+  File "/home/hadoop/.local/lib/python3.7/site-packages/kaggle/cli.py", line 67, in main
+    out = args.func(**command_args)
+  File "/home/hadoop/.local/lib/python3.7/site-packages/kaggle/api/kaggle_api_extended.py", line 1287, in dataset_download_cli
+    quiet=quiet)
+  File "/home/hadoop/.local/lib/python3.7/site-packages/kaggle/api/kaggle_api_extended.py", line 1236, in dataset_download_files
+    self.download_file(response, outfile, quiet)
+  File "/home/hadoop/.local/lib/python3.7/site-packages/kaggle/api/kaggle_api_extended.py", line 1599, in download_file
+    out.write(data)
+OSError: [Errno 28] No space left on device
+[hadoop@ip-172-31-34-238 ~]$ ^C
+[hadoop@ip-172-31-34-238 ~]$
